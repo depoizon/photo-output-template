@@ -11,7 +11,7 @@ form.addEventListener('submit',async event=>{
   const response=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:document.querySelector('#prompt').value})});
   const data=await response.json();
   if(!response.ok) throw Error(data.error);
-  image.src=data.image;image.hidden=false;status.textContent='Foto siap.';
+  image.src=data.image;image.hidden=false;status.textContent=data.demo?'Gambar contoh lokal. Hubungkan penyedia untuk menghasilkan foto.':'Foto siap.';
  }catch(error){status.textContent=error.message;}
  finally{button.disabled=false;}
 });

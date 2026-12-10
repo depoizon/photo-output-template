@@ -1,22 +1,18 @@
 # Photo Output Template
 
-Ruang kerja foto dengan input prompt dan layar hasil kosong. Foto dibuat oleh penyedia yang Anda konfigurasi.
+Antarmuka untuk menulis prompt dan melihat gambar hasil. Mode demo memakai ilustrasi lokal yang sama pada setiap permintaan, sehingga alur bisa dicoba tanpa akun penyedia.
 
-## Menjalankan
+![Panel hasil yang menampilkan ilustrasi contoh lokal](docs/preview.webp)
 
-Node.js 20+. Jalankan node server.mjs, lalu buka http://127.0.0.1:8080.
+## Coba mode demo
 
-## Konfigurasi
+1. Pasang Node.js 22 atau lebih baru, lalu klon repo dan buka foldernya.
+2. Jalankan `node server.mjs` dan buka [http://127.0.0.1:8080](http://127.0.0.1:8080).
+3. Isi prompt dan tekan **Buat foto**. Panel hasil menampilkan ilustrasi contoh dengan label demo.
 
-Atur PHOTO_PROVIDER_URL ke endpoint HTTPS. Simpan token (opsional) di PHOTO_PROVIDER_TOKEN. Endpoint menerima JSON dengan field prompt dan mengembalikan field image berupa data URI PNG, JPEG, atau WebP. Jalankan di jaringan privat atau tambahkan autentikasi dan batas permintaan sebelum membuka ke publik.
+## Hubungkan penyedia foto
 
-## Contoh penggunaan
-
-1. Buat .env dengan PHOTO_PROVIDER_URL dan, bila diperlukan, PHOTO_PROVIDER_TOKEN. Jalankan node --env-file=.env server.mjs.
-2. Endpoint penyedia menerima POST dengan JSON {"prompt":"Pemandangan pegunungan"}.
-3. Penyedia mengembalikan {"image":"data:image/png;base64,..."} dengan gambar asli. Bentuk respons penyedia yang berbeda perlu diadaptasi di server.mjs.
-4. Buka UI, isi prompt, lalu klik Buat foto. Saat penyedia belum dikonfigurasi, UI menampilkan pesan koneksi yang jelas.
-
-## Hosting
-
-Node.js diperlukan untuk menyimpan token penyedia dan meneruskan permintaan. Untuk hosting eksternal, letakkan proses di belakang proxy HTTPS dengan autentikasi dan pembatasan permintaan. Static hosting dapat dipakai untuk pratinjau tampilan saja.
+1. Salin `.env.example` ke `.env`. Isi `PHOTO_PROVIDER_URL` dengan endpoint HTTPS yang kamu kelola. Isi `PHOTO_PROVIDER_TOKEN` jika endpoint memakai Bearer token.
+2. Jalankan `node --env-file=.env server.mjs`. Server meneruskan POST JSON dengan kolom `prompt`.
+3. Endpoint harus mengembalikan JSON seperti `{"image":"data:image/webp;base64,..."}` dengan data gambar yang valid. Format PNG, JPEG, dan WebP didukung. Adaptasikan `server.mjs` jika kontrak penyedia berbeda.
+4. Isi `PORT` jika ingin memakai port selain 8080. Simpan `.env` secara lokal. Aplikasi berjalan di loopback dan memerlukan autentikasi serta pembatasan permintaan untuk penggunaan publik.
