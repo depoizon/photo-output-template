@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;padding:clamp(16px,5vw,55px);background:#f1f4f8;color:#1c2c46;font:17px/1.55 system-ui}main{max-width:780px;margin:auto;background:white;border:1px solid #d7dfeb;border-radius:12px;padding:clamp(18px,4vw,40px)}h1{font-size:clamp(28px,5vw,45px);margin:0}label{display:block;margin:14px 0 4px;font-weight:600}button,input,textarea{font:inherit;padding:8px;max-width:100%}textarea{width:100%}button{cursor:pointer}img{display:block;max-width:100%}[hidden]{display:none}</style><title>Photo Output Template</title><main><h1>Photo Studio</h1><form><label for="prompt">Prompt foto</label><textarea id="prompt" required maxlength="1500" rows="4" placeholder="Deskripsikan gambar yang ingin dibuat"></textarea><button>Buat foto</button></form><h2>Output foto</h2><p id="status" role="status">Hasil akan tampil di sini.</p><img alt="Hasil foto" hidden></main>
+<script type="module">
+const form=document.querySelector('form'), image=document.querySelector('img');
+const status=document.querySelector('#status'), button=form.querySelector('button');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ button.disabled=true;
+ status.textContent='Memproses…';
+ try {
+  const response=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:document.querySelector('#prompt').value})});
+  const data=await response.json();
+  if(!response.ok) throw Error(data.error);
+  image.src=data.image;image.hidden=false;status.textContent='Foto siap.';
+ }catch(error){status.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+</script>
